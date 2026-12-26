@@ -11,7 +11,7 @@
     "directory": "packages/determinism-lint"
   },
   "license": "MIT",
-  "author": "Otenos (https://otenos.com)",
+  "author": "Otenos",
   "type": "module",
   "exports": {
     ".": {

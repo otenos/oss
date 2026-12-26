@@ -57,14 +57,14 @@ describe('scanSource', () => {
 
   it('never counts comments, strings, templates or regular expressions', () => {
     const source = [
-      "const url = 'https://otenos.com'; const t = Date.now();",
+      "const url = 'https://example.com'; const t = Date.now();",
       '// Math.random()',
       '/* new Date() */',
       "const label = 'crypto process Intl';",
       'const text = `Date.now() ${x} Math.random()`;',
       'const pattern = /Date.now/;',
     ].join('\n');
-    expect(rules(source)).toEqual(['time@1:45']);
+    expect(rules(source)).toEqual(['time@1:46']);
   });
 
   it('reads code inside template substitutions', () => {

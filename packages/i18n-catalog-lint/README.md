@@ -12,9 +12,9 @@ en  help.mail    [syntax] "@" starts a linked message in vue-i18n ("Invalid link
 
 ## Why we built it
 
-[Otenos](https://otenos.com), our browser strategy game, ships in five languages from a single English source. A translation cannot be checked by someone who does not read the language, but a broken catalog can, and every mistake below reached us in a language we were not looking at:
+Our web app ships in five languages from a single English source. A translation cannot be checked by someone who does not read the language, but a broken catalog can, and every mistake below reached us in a language we were not looking at:
 
-- **A missing key** shows the raw key (`shop.title`) on screen, to German players only.
+- **A missing key** shows the raw key (`shop.title`) on screen, to German users only.
 - **A renamed placeholder** (`{count} bids` translated as `{n} Gebote`) is a correct translation that renders a literal `{n}`.
 - **A duplicate key** in the same section is not an error in JSON or JavaScript: the later one silently wins, and the screen using the first one shows the wrong sentence. Key parity cannot see it, because the key set does not change.
 - **ICU plurals** (`{n, plural, one {# bid} other {# bids}}`) look standard, but vue-i18n's message compiler does not parse them.
@@ -92,4 +92,4 @@ It does not judge translations, and it does not compile messages for formats oth
 
 ## License
 
-MIT. Made for [Otenos](https://otenos.com), a free browser strategy MMO: build your holding, raise an army, forge alliances and win the mightiest buildings by sealed bid.
+MIT.

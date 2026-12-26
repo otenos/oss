@@ -14,7 +14,7 @@ A [Stylelint](https://stylelint.io) rule that catches `@media` declarations sile
 
 `@media` adds no specificity. A selector inside a media block weighs exactly as much as the same selector outside it, so whichever rule comes **later** wins. Put the media block above the base rule and the narrow-screen declaration is correct, valid and dead.
 
-Nothing warns you. The build passes, the desktop layout is fine, and the phone simply looks like a squeezed desktop. We found this in [Otenos](https://otenos.com), our browser strategy game, only by opening it on a real phone: the top bar's media rule showed the resource counters, a base rule thirty lines further down hid them again, and on mobile none of the four resources were visible. The same trap was waiting in two more components.
+Nothing warns you. The build passes, the desktop layout is fine, and the phone simply looks like a squeezed desktop. We found this in our own web app only by opening it on a real phone: the top bar's media rule showed four counters, a base rule thirty lines further down hid them again, and on mobile none of the four were visible. The same trap was waiting in two more components.
 
 The same thing happens between two media blocks. `(max-width: 600px)` followed by `(max-width: 900px)` means every phone also matches the wider block, which comes later and wins.
 
@@ -93,4 +93,4 @@ It stays quiet when
 
 ## License
 
-MIT. Made for [Otenos](https://otenos.com), a free browser strategy MMO: build your holding, raise an army, forge alliances and win the mightiest buildings by sealed bid.
+MIT.
