@@ -1,6 +1,6 @@
 # Otenos open source
 
-Tools we built while making [Otenos](https://otenos.com), a free browser strategy MMO, and use in it every day. Each one exists because of a real bug we found in our own game.
+Small tools we built for our own code. Each one exists because of a real bug we found there.
 
 | Package | What it catches |
 |---|---|
@@ -10,7 +10,7 @@ Tools we built while making [Otenos](https://otenos.com), a free browser strateg
 
 ## Principles
 
-- **Born in production.** A package is published only after it has guarded our own game. The game installs these packages from npm, like you do.
+- **Born from a real bug.** A package is published only after it has guarded our own code, installed from npm like you do.
 - **Small and dependency-free** wherever possible.
 - **Honest limits.** Every README says what the tool does not catch.
 

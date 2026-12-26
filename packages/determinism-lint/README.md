@@ -12,11 +12,11 @@ src/terrain.ts:88:9   approximateMath  Math.sin is implementation-approximated, 
 
 ## Why we built it
 
-[Otenos](https://otenos.com), our browser strategy game, keeps every game rule in one pure module. The same code runs on the server, in the player's browser and in a simulation we use to tune the game, and it has to agree with itself in all three: the same seed must give the same world, down to the same SHA-256 hash, so any result can be recomputed later.
+We kept every rule of a stateful app in one pure module. The same code ran on the server, in the browser and in a simulation, and it had to agree with itself in all three: the same seed had to give the same state, down to the same SHA-256 hash, so any result could be recomputed later.
 
 Determinism is lost silently. A `Date.now()` in a rule breaks no test. A `localeCompare` sorts the same on your machine and differently on a server with other locale data. Weeks later the hash no longer matches, and finding the commit that broke it takes days. So we guard the module with a scan that fails the build instead.
 
-Our first guard stripped comments with a regular expression and searched what was left. Extracting it into this package, we found it was wrong both ways: in `const url = 'https://otenos.com'; const t = Date.now();` the `//` inside the string looked like a comment, so the call after it was never seen; and the word `crypto` in a string counted as the global. This package reads tokens instead, so comments, strings, template text and regular expressions never count, and code inside `${...}` always does.
+Our first guard stripped comments with a regular expression and searched what was left. Extracting it into this package, we found it was wrong both ways: in `const url = 'https://example.com'; const t = Date.now();` the `//` inside the string looked like a comment, so the call after it was never seen; and the word `crypto` in a string counted as the global. This package reads tokens instead, so comments, strings, template text and regular expressions never count, and code inside `${...}` always does.
 
 It also looks for something a plain search does not: the ECMAScript specification lets engines approximate `Math.sin`, `Math.pow`, `**` and their relatives, so V8 and JavaScriptCore may return different last bits for the same input. If your code runs on Node and in Safari, they can disagree.
 
@@ -90,4 +90,4 @@ tokenize(source: string): Token[]
 
 ## License
 
-MIT. Made for [Otenos](https://otenos.com), a free browser strategy MMO: build your holding, raise an army, forge alliances and win the mightiest buildings by sealed bid.
+MIT.
