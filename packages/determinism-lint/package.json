@@ -1,6 +1,6 @@
 {
   "name": "@otenos/determinism-lint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find what makes the same input give different results: the clock, unseeded randomness, locale data, environment globals and floating-point functions engines round differently.",
   "keywords": ["determinism", "deterministic", "lint", "simulation", "replay", "lockstep", "purity", "random", "seed"],
   "homepage": "https://github.com/otenos/oss/tree/main/packages/determinism-lint#readme",

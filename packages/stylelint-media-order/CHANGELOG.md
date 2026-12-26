@@ -1,5 +1,11 @@
 # @otenos/stylelint-media-order
 
+## 1.1.2
+
+### Patch Changes
+
+- a1c7f5e: README and package metadata no longer link to otenos.com.
+
 ## 1.1.1
 
 ### Patch Changes
